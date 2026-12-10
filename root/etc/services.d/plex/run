@@ -2,8 +2,8 @@
 
 echo "Starting Plex Media Server."
 source /plex-common.sh
-setAppSupportDir
-# shellcheck disable=SC2154 # set by setAppSupportDir
+setPrefFile
+# shellcheck disable=SC2154 # set by setPrefFile
 export PLEX_MEDIA_SERVER_APPLICATION_SUPPORT_DIR="${pmsApplicationSupportDir}"
 export PLEX_MEDIA_SERVER_HOME=/usr/lib/plexmediaserver
 export PLEX_MEDIA_SERVER_MAX_PLUGIN_PROCS=6
@@ -15,8 +15,9 @@ PLEX_MEDIA_SERVER_INFO_PLATFORM_VERSION="$(uname -r)"
 export PLEX_MEDIA_SERVER_INFO_PLATFORM_VERSION
 
 if [[ ! -d "${PLEX_MEDIA_SERVER_APPLICATION_SUPPORT_DIR}" ]]; then
-  /bin/mkdir -p "${PLEX_MEDIA_SERVER_APPLICATION_SUPPORT_DIR}"
-  chown plex:plex "${PLEX_MEDIA_SERVER_APPLICATION_SUPPORT_DIR}"
+  # Root must not follow links plex controls: create as plex, never deref on chown
+  asPlex /bin/mkdir -p "${PLEX_MEDIA_SERVER_APPLICATION_SUPPORT_DIR}" &&
+    chown -h plex:plex "${PLEX_MEDIA_SERVER_APPLICATION_SUPPORT_DIR}"
 fi
 
 exec s6-setuidgid plex /usr/lib/plexmediaserver/Plex\ Media\ Server
