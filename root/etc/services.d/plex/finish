@@ -9,16 +9,16 @@ kill_pids() {
   local pid
 
   while IFS= read -r pid; do
-    if [ "$pid" != "" ]; then
-      kill "$signal" "$pid"
+    if [[ -n "${pid}" ]]; then
+      kill "${signal}" "${pid}"
     fi
-  done <<< "$pids"
+  done <<< "${pids}"
 }
 
 # Ask nicely
 pids="$(ps -ef | grep 'Plex Media Server' | grep -v grep | awk '{print $2}')"
-if [ "$pids" != "" ]; then
-  kill_pids -15 "$pids"
+if [[ -n "${pids}" ]]; then
+  kill_pids -15 "${pids}"
 fi
 
 sleep 5
@@ -26,7 +26,7 @@ sleep 5
 # Stuck
 pids="$(ps -ef | grep /usr/lib/plexmediaserver | grep -v grep | awk '{print $2}')"
 
-if [ "$pids" != "" ]; then
-  kill_pids -9 "$pids"
+if [[ -n "${pids}" ]]; then
+  kill_pids -9 "${pids}"
   sleep 2
 fi
