@@ -41,23 +41,9 @@
     <Mode>host</Mode>
     <Publish/>
   </Networking>
-  <Data>
-    <Volume>
-      <HostDir></HostDir>
-      <ContainerDir>/config</ContainerDir>
-      <Mode>rw</Mode>
-    </Volume>
-    <Volume>
-      <HostDir></HostDir>
-      <ContainerDir>/transcode</ContainerDir>
-      <Mode>rw</Mode>
-    </Volume>
-    <Volume>
-      <HostDir></HostDir>
-      <ContainerDir>/data</ContainerDir>
-      <Mode>rw</Mode>
-    </Volume>
-  </Data>
+  <Config Name="Config" Target="/config" Default="" Mode="rw" Description="Where Plex keeps its settings and database, for example /mnt/user/appdata/plex. It can grow to many GB with a large library." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Transcode" Target="/transcode" Default="" Mode="rw" Description="A folder of its own for temporary transcoder files, for example /mnt/user/appdata/plex-transcode, or /tmp/plex-transcode to transcode in RAM. Do not use /tmp itself: the container takes ownership of the whole folder, and Unraid and its plugins keep their own files in /tmp." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Media" Target="/data" Default="" Mode="rw" Description="Your media, for example /mnt/user/media." Type="Path" Display="always" Required="true" Mask="false"/>
 <WebUI>http://[IP]:[PORT:32400]/web</WebUI>
 <Icon>https://raw.githubusercontent.com/plexinc/pms-docker/master/img/plex-server.png</Icon>
 <ExtraParams></ExtraParams>
